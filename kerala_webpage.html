@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerala - God's Own Country</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #ffffff;
+      background:
+        linear-gradient(rgba(0, 55, 35, 0.65), rgba(0, 35, 22, 0.75)),
+        url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: 96%;
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      background: linear-gradient(90deg, #063b20, #0b5c32);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 14px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffdf48;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffdf48;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 35px 10px 20px;
+    }
+
+    .main-title {
+      font-size: clamp(36px, 7vw, 72px);
+      color: #ffdc36;
+      font-family: Georgia, serif;
+      font-style: italic;
+      text-shadow: 3px 4px 8px #001b10;
+      letter-spacing: 2px;
+    }
+
+    .welcome-box {
+      max-width: 720px;
+      margin: 22px auto;
+      padding: 22px 30px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #111;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .welcome-box h2 {
+      color: #16651f;
+      font-size: clamp(32px, 5vw, 52px);
+      font-family: Georgia, serif;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .section {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 12px 0;
+      background: rgba(0, 57, 28, 0.78);
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-title {
+      text-align: center;
+      color: #ffe052;
+      font-size: clamp(26px, 4vw, 38px);
+      font-family: Georgia, serif;
+      font-style: italic;
+      margin-bottom: 18px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    .cards-5,
+    .cards-4 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cards-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .cards-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.4fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .card,
+    .mini-card,
+    .info-card {
+      padding: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
+
+    .card:last-child,
+    .mini-card:last-child {
+      border-right: none;
+    }
+
+    .card img,
+    .mini-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .mini-card img {
+      height: 115px;
+    }
+
+    .card h3,
+    .mini-card h3 {
+      color: #ffdf36;
+      margin: 8px 0 6px;
+      font-size: 20px;
+    }
+
+    .mini-card h3 {
+      font-size: 17px;
+    }
+
+    .card p,
+    .mini-card p,
+    .info-card p,
+    .info-card li {
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .facts-table td {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 7px 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .facts-table td:first-child {
+      width: 45%;
+      color: #fff;
+    }
+
+    .info-card {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 14px;
+      background: rgba(0, 50, 25, 0.55);
+      text-align: left;
+    }
+
+    .info-card .section-title {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .info-card ul {
+      padding-left: 22px;
+    }
+
+    .info-card li {
+      margin-bottom: 10px;
+    }
+
+    .info-card a {
+      color: #55c9ff;
+      word-break: break-word;
+    }
+
+    .project {
+      max-width: 850px;
+      margin: 18px auto 0;
+      background: rgba(255, 255, 255, 0.9);
+      color: #d9235d;
+      padding: 14px 22px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 980px) {
+
+      .cards-5,
+      .cards-4,
+      .mini-grid,
+      .split-row,
+      .info-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navbar {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .cards-5,
+      .cards-4,
+      .mini-grid,
+      .split-row,
+      .info-row {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .mini-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      .main-title {
+        font-size: 36px;
+      }
+
+      .project {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <nav class="navbar">
+      <div class="logo">🌴 Kerala</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#places">Tourist Places</a>
+        <a href="#culture">Culture</a>
+        <a href="#food">Food</a>
+        <a href="#wildlife">Wildlife</a>
+        <a href="#facts">About Kerala</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <h1 class="main-title">🌴 Kerala - God's Own Country 🌴</h1>
+
+      <div class="welcome-box">
+        <h2>🌴 Welcome to Kerala 🌴</h2>
+        <p>
+          Kerala, known as “God’s Own Country”, is one of the most beautiful states of India.
+          It is famous for enchanting backwaters, scenic hill stations, golden beaches,
+          rich culture, delicious food and warm hospitality. Come, explore the magic of Kerala!
+        </p>
+      </div>
+    </header>
+
+    <section class="section" id="places">
+      <h2 class="section-title">🏖️ Top Tourist Places</h2>
+
+      <div class="cards-5">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=700&q=80"
+            alt="Munnar">
+          <h3>1. Munnar</h3>
+          <p>Munnar is a beautiful hill station famous for tea gardens, cool climate, misty mountains and waterfalls.
+          </p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80"
+            alt="Alleppey">
+          <h3>2. Alleppey</h3>
+          <p>Known as the Venice of the East, Alleppey is famous for peaceful backwaters, houseboats and canals.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80"
+            alt="Kovalam">
+          <h3>3. Kovalam</h3>
+          <p>Kovalam is one of Kerala’s most popular beaches known for its lighthouse, water sports and sunsets.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=700&q=80"
+            alt="Thekkady">
+          <h3>4. Thekkady</h3>
+          <p>Thekkady is home to Periyar Wildlife Sanctuary where visitors enjoy boat rides and see elephants and deer.
+          </p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=700&q=80"
+            alt="Wayanad">
+          <h3>5. Wayanad</h3>
+          <p>Wayanad is famous for green forests, caves, waterfalls, wildlife and spice plantations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="culture">
+      <h2 class="section-title">🎭 Culture of Kerala</h2>
+
+      <div class="cards-4">
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1680204832081-6769d42b7a53?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Kathakali">
+          <h3>Kathakali</h3>
+          <p>Kathakali is Kerala’s famous classical dance-drama known for colourful costumes, makeup and expressive
+            storytelling.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1606298855672-3efb63017be8?auto=format&fit=crop&w=700&q=80"
+            alt="Mohiniyattam">
+          <h3>Mohiniyattam</h3>
+          <p>Mohiniyattam is a graceful classical dance performed mainly by women with elegant movements and
+            expressions.</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://plus.unsplash.com/premium_photo-1729038878216-d681f09dd8f4?q=80&w=979&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Onam Festival">
+          <h3>Onam Festival</h3>
+          <p>Onam is Kerala’s biggest festival celebrated with flower carpets, boat races, traditional games and family
+            feasts.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80"
+            alt="Kerala Sadya">
+          <h3>Kerala Sadya</h3>
+          <p>Sadya is a delicious traditional vegetarian feast served on banana leaves during festivals and special
+            occasions.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="split-row">
+      <section class="section" id="food">
+        <h2 class="section-title">🍛 Famous Food</h2>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=500&q=80"
+              alt="Appam">
+            <h3>Appam & Stew</h3>
+            <p>Soft appam served with flavourful vegetable stew.</p>
+          </div>
+
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=500&q=80"
+              alt="Puttu">
+            <h3>Puttu & Kadala</h3>
+            <p>A popular breakfast made with rice puttu and black chickpeas.</p>
+          </div>
+
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80"
+              alt="Sadya">
+            <h3>Kerala Sadya</h3>
+            <p>A traditional feast with more than 20 dishes on a banana leaf.</p>
+          </div>
+
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=500&q=80"
+              alt="Banana Chips">
+            <h3>Banana Chips</h3>
+            <p>Crispy and tasty snack made from raw bananas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="wildlife">
+        <h2 class="section-title">🐘 Wildlife in Kerala</h2>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=500&q=80"
+              alt="Elephant">
+            <h3>Elephant</h3>
+            <p>Kerala is home to many elephants in its forests and sanctuaries.</p>
+          </div>
+
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=500&q=80"
+              alt="Tiger">
+            <h3>Tiger</h3>
+            <p>Tigers can be seen in protected areas like Periyar Tiger Reserve.</p>
+          </div>
+
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1628126235206-5260b9ea6441?auto=format&fit=crop&w=500&q=80"
+              alt="Nilgiri Tahr">
+            <h3>Nilgiri Tahr</h3>
+            <p>The Nilgiri Tahr is the state animal of Kerala.</p>
+          </div>
+
+          <div class="mini-card">
+            <img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=500&q=80"
+              alt="Lion-tailed Macaque">
+            <h3>Lion-tailed Macaque</h3>
+            <p>This rare monkey is found in evergreen forests.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="info-row" id="facts">
+      <div class="info-card">
+        <h2 class="section-title">📋 Quick Facts</h2>
+        <table class="facts-table">
+          <tr>
+            <td>Capital</td>
+            <td>Thiruvananthapuram</td>
+          </tr>
+          <tr>
+            <td>Official Language</td>
+            <td>Malayalam</td>
+          </tr>
+          <tr>
+            <td>State Animal</td>
+            <td>Indian Elephant</td>
+          </tr>
+          <tr>
+            <td>State Bird</td>
+            <td>Great Hornbill</td>
+          </tr>
+          <tr>
+            <td>Famous Festival</td>
+            <td>Onam</td>
+          </tr>
+          <tr>
+            <td>Nick Name</td>
+            <td>God's Own Country</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h2 class="section-title">🌿 Why Kerala is called “God’s Own Country”</h2>
+        <p>
+          Kerala is called “God’s Own Country” because of its breathtaking natural beauty,
+          green landscapes, peaceful backwaters, pleasant climate and rich culture that
+          make it a piece of heaven on Earth. 🌴🚣🌺
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2 class="section-title">🔗 Useful Links</h2>
+        <ul>
+          <li>Kerala Tourism Official Website<br><a href="https://www.keralatourism.org/"
+              target="_blank">https://www.keralatourism.org/</a></li>
+          <li>Incredible India<br><a href="https://www.incredibleindia.gov.in/"
+              target="_blank">https://www.incredibleindia.gov.in/</a></li>
+          <li>About Kerala<br><a href="https://en.wikipedia.org/wiki/Kerala"
+              target="_blank">https://en.wikipedia.org/wiki/Kerala</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="project">
+      ❤️ &nbsp; Project By &nbsp; Kysha Sehgal &nbsp; | &nbsp; Class VII &nbsp; | &nbsp; Father Agnel School &nbsp; ❤️
+    </footer>
+  </div>
+</body>
+
+</html>
